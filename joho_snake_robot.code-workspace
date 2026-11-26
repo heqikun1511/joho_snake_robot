@@ -47,6 +47,7 @@
   ],
   "settings": {
     "git.autoRepositoryDetection": "all",
+    "terminal.integrated.enableMultiLinePasteWarning": "always",
     "C_Cpp.default.compilerPath": "/usr/bin/g++",
     "C_Cpp.default.cStandard": "gnu11",
     "C_Cpp.default.cppStandard": "c++17",
