@@ -22,7 +22,7 @@
 | 字节序 | 多字节整数均为 little-endian |
 | 初始时钟 | 100 kHz；稳定后可升至 500 kHz |
 | 初始轮询频率 | 50 Hz；稳定后可升至 100 Hz |
-| 片选 | Raspberry Pi CE0 连接 STM32 PA15 / SPI3_NSS |
+| 片选 | Raspberry Pi CE0 连接 STM32 PA4 / SPI3_NSS |
 
 SPI 是全双工协议：树莓派一次传输会同时写入一帧命令并读取一帧回复。STM32 返回的是它在**上一次事务结束后**准备好的回复，因此树莓派必须接受一帧状态延迟。
 
@@ -33,7 +33,7 @@ SPI 是全双工协议：树莓派一次传输会同时写入一帧命令并读�
 | Pin 23 / GPIO11 | SCLK | PC10 / SPI3_SCK |
 | Pin 19 / GPIO10 | MOSI | PC12 / SPI3_MOSI |
 | Pin 21 / GPIO9 | MISO | PC11 / SPI3_MISO |
-| Pin 24 / GPIO8 / CE0 | NSS | PA15 / SPI3_NSS |
+| Pin 24 / GPIO8 / CE0 | NSS | PA4 / SPI3_NSS |
 | Pin 6（或任意 GND） | GND | GND |
 
 两侧 GPIO 均使用 3.3 V 逻辑并且必须共地。不得将 5 V 接入 Raspberry Pi GPIO。电机电源与逻辑电源的地也应遵循整机电源设计中的单点/低阻抗连接要求。
