@@ -7,6 +7,8 @@
   ], // 子仓库由 Git 扫描识别，不再重复添加为工作区文件夹。
   "settings": {
     "git.autoRepositoryDetection": true, // 使用编辑器支持的布尔选项自动识别仓库。
+    "git.repositoryScanMaxDepth": 3, // 自动发现 autonomous_system/src 下的独立仓库。
+    "git.repositoryScanIgnoredFolders": ["node_modules", "build", "install", "log", ".venv"], // 跳过依赖和构建产物目录。
     "git.scanRepositories": [ // 显式识别嵌套仓库，不增加资源管理器中的重复入口。
       "autonomous_system", // 扫描该独立仓库的 Git 状态。
       "firmware/stm32f407_snake", // 扫描该独立仓库的 Git 状态。

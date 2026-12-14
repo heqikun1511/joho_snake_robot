@@ -7,7 +7,24 @@
         "${workspaceFolder}/install",
         "/opt/ros/jazzy/lib/python3.12/site-packages"
     ],
-    "git.autoRepositoryDetection": "all",
+    "git.autoRepositoryDetection": true, // 使用有效选项启用子仓库扫描。
+    "git.repositoryScanMaxDepth": 3, // 覆盖 autonomous_system/src 下的第三层仓库。
+    "git.repositoryScanIgnoredFolders": ["node_modules", "build", "install", "log", ".venv"], // 跳过依赖和构建产物目录。
+    "git.scanRepositories": [ // 单根资源管理器中仍显式识别所有独立仓库。
+        "autonomous_system", // 识别实机集成仓库。
+        "firmware/stm32f407_snake", // 识别单片机固件仓库。
+        "simulation", // 识别仿真资源仓库。
+        "src/snake_monitoring", // 识别上位机仓库。
+        "src/snake_sim_bringup", // 识别仿真启动仓库。
+        "autonomous_system/src/OrbbecSDK_ROS2", // 识别相机驱动仓库。
+        "autonomous_system/src/snake_bringup", // 识别实机启动仓库。
+        "autonomous_system/src/snake_control_algorithms", // 识别运动算法仓库。
+        "autonomous_system/src/snake_control_node", // 识别运动节点仓库。
+        "autonomous_system/src/snake_description", // 识别机器人模型仓库。
+        "autonomous_system/src/snake_hardware", // 识别硬件通信仓库。
+        "autonomous_system/src/snake_interfaces", // 识别消息接口仓库。
+        "autonomous_system/src/snake_perception" // 识别感知仓库。
+    ], // 结束子仓库清单；项目根仓库由编辑器自动识别。
     "terminal.integrated.enableMultiLinePasteWarning": "never",
     "editor.formatOnSave": true,
     "[c]": {
