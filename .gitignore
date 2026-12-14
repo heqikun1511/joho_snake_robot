@@ -3,6 +3,8 @@
 /src/*/
 /firmware/*/
 /simulation/
+# 实机集成工作区使用独立 Git 仓库，避免被外层仓库重复跟踪。
+/autonomous_system/
 
 # ROS 2 / colcon outputs produced from this workspace.
 /build/

@@ -4,6 +4,10 @@
       "path": ".",
       "name": "joho integration"
     },
+    { // 将独立的实机集成仓库加入当前多根工作区。
+      "path": "autonomous_system", // 指向实机集成仓库目录。
+      "name": "autonomous_system" // 在资源管理器中标识实机工作区。
+    }, // 结束实机集成仓库的工作区入口。
     {
       "path": "firmware/stm32f407_snake",
       "name": "firmware"

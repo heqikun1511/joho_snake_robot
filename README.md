@@ -1,6 +1,6 @@
 # 灵蛇智采机器人
 
-面向 ROS 2 Jazzy 的原生（非 Docker）开发工作区。项目采用一个 colcon 工作空间：构建脚本只扫描 `src/` 中的 ROS 包，构建产物统一生成在根目录的 `build/`、`install/`、`log/`。
+面向 ROS 2 Jazzy 的原生（非 Docker）开发工作区。本目录用于开发和仿真；构建脚本只扫描 `src/` 中的 ROS 包，构建产物统一生成在根目录的 `build/`、`install/`、`log/`。树莓派实机集成由独立的 `autonomous_system/` 仓库管理，两套工作区各自构建。
 
 ## 目录结构
 
@@ -9,7 +9,8 @@
 ├── src/            # 通过 repos/joho_snake_robot.repos 导入的 ROS 2 仓库
 ├── firmware/       # STM32F407 固件仓库
 ├── simulation/     # 仿真资源与工具仓库
-├── repos/          # 唯一的 vcstool 清单
+├── repos/          # 开发工作区的 vcstool 清单
+├── autonomous_system/ # 独立的树莓派实机集成仓库，不由本仓库跟踪
 ├── scripts/        # 原生开发辅助脚本
 ├── docs/           # 架构、部署与开发文档
 └── web-demo/       # 项目静态网站
@@ -43,4 +44,10 @@ rm -rf build install log
 
 ## 更新仓库清单
 
-新增或移除外部仓库时，只修改 `repos/joho_snake_robot.repos`。不要将外部仓库复制到多个工作空间，也不要修改 `.repos` 文件以外的克隆路径。
+开发工作区的外部仓库由 `repos/joho_snake_robot.repos` 管理。实机工作区的外部仓库由 `autonomous_system/repos/autonomous.repos` 管理，并通过 `autonomous.lock.repos` 固定版本。两套工作区使用独立检出，共用功能仓库的现有远端；不要在清单之外随意增加克隆路径。
+
+## 实机集成工作区
+
+远端：`git@gitlab.xmutros2snake.com:xmut/autonomous_system.git`。在本开发工作区中将其克隆到 `autonomous_system/`，即可通过多根工作区入口查看；树莓派上可直接克隆到 `~/autonomous_system`，无需克隆外层开发工作区。
+
+详细范围和导入方式见 [实机集成说明](autonomous_system/README.md)。当前实机集成仅完成目录与版本清单组织，未修改功能代码，也不代表实机控制链路已经接通。两套工作区均使用 `--base-paths src` 构建，不要从外层目录递归扫描整个目录树。
