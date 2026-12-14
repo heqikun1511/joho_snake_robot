@@ -21,4 +21,4 @@ cd -- "${PROJECT_ROOT}"
 set +u
 source "${ROS_SETUP}"
 set -u
-colcon build --base-paths src --symlink-install "$@"
+colcon build --base-paths src autonomous_system/src --symlink-install "$@" # 联合扫描电脑侧包和唯一实机源码，各包仅发现一次。

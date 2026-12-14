@@ -1,42 +1,18 @@
-# Workspace manifest for vcstool.  Paths are relative to the repository root.
-# Keep repository source out of the integration repository; each entry retains
-# its own Git history, branch, and review workflow.
-repositories:
-  src/snake_description:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/description.git
-    version: feature/arti
-  src/snake_interfaces:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/interface_bringup.git
-    version: feature/arti
-  src/snake_monitoring:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/monitioring_bringup.git
-    version: feature/arti
-  src/snake_perception:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/perception_bringup.git
-    version: feature/arti
-  src/snake_sim_bringup:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/simulink_bringup.git
-    version: feature/arti
-  
-  src/snake_hardware:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/snake_hardware.git
-    version: feature/arti
-
-  firmware/stm32f407_snake:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/firmware.git
-    version: feature/arti
-  src/snake_control_algorithms:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/snake_control_algorithms.git
-    version:  feature/snake-control-algorithms
-  src/snake_control_node:
-    type: git
-    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/snake_control_node.git
-    version: feat_simulation
+# 外层只管理开发侧仓库和实机集成仓库，实机功能清单由 autonomous 统一维护。
+repositories: # 定义相对于开发工作区根目录的仓库路径。
+  autonomous_system: # 实机源码统一导入这个集成仓库下的 src。
+    type: git # 保留部署清单的独立 Git 历史。
+    url: git@gitlab.xmutros2snake.com:xmut/autonomous_system.git # 使用现有实机集成仓库远端。
+    version: main # 跟踪实机集成主分支。
+  src/snake_monitoring: # 上位机界面只部署在电脑端。
+    type: git # 保留上位机仓库的独立历史。
+    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/monitioring_bringup.git # 复用现有上位机远端。
+    version: feature/arti # 保持现有开发分支。
+  src/snake_sim_bringup: # 仿真启动集成仅留在电脑开发侧。
+    type: git # 保留仿真启动仓库的独立历史。
+    url: git@gitlab.xmutros2snake.com:xmut/ros_packages/simulink_bringup.git # 复用现有仿真启动远端。
+    version: feature/arti # 保持既有开发清单选择。
+  firmware/stm32f407_snake: # 单片机固件由电脑构建烧录，不放入树莓派源码清单。
+    type: git # 保留固件仓库的独立历史。
+    url: git@gitlab.xmutros2snake.com:xmut/firmware.git # 复用现有固件远端。
+    version: feature/arti # 保持既有固件开发分支。

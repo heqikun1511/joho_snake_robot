@@ -1,56 +1,27 @@
 {
-  "folders": [
-    {
-      "path": ".",
-      "name": "joho integration"
-    },
-    { // 将独立的实机集成仓库加入当前多根工作区。
-      "path": "autonomous_system", // 指向实机集成仓库目录。
-      "name": "autonomous_system" // 在资源管理器中标识实机工作区。
-    }, // 结束实机集成仓库的工作区入口。
-    {
-      "path": "firmware/stm32f407_snake",
-      "name": "firmware"
-    },
-    {
-      "path": "simulation",
-      "name": "simulation"
-    },
-    {
-      "path": "src/snake_control_algorithms",
-      "name": "snake_control_algorithms"
-    },
-    {
-      "path": "src/snake_control_node",
-      "name": "snake_control_node"
-    },
-    {
-      "path": "src/snake_description",
-      "name": "snake_description"
-    },
-    {
-      "path": "src/snake_hardware",
-      "name": "snake_hardware"
-    },
-    {
-      "path": "src/snake_interfaces",
-      "name": "snake_interfaces"
-    },
-    {
-      "path": "src/snake_monitoring",
-      "name": "snake_monitoring"
-    },
-    {
-      "path": "src/snake_perception",
-      "name": "snake_perception"
-    },
-    {
-      "path": "src/snake_sim_bringup",
-      "name": "snake_sim_bringup"
-    }
-  ],
+  "folders": [ // 只展示一个根目录，避免父目录与子仓库重复展开。
+    { // 定义唯一的资源管理器入口。
+      "path": ".", // 从本工作区根目录查看真实目录树。
+      "name": "joho integration" // 保留工作区名称及相关变量引用。
+    } // 结束唯一目录入口。
+  ], // 子仓库由 Git 扫描识别，不再重复添加为工作区文件夹。
   "settings": {
-    "git.autoRepositoryDetection": "all",
+    "git.autoRepositoryDetection": true, // 使用编辑器支持的布尔选项自动识别仓库。
+    "git.scanRepositories": [ // 显式识别嵌套仓库，不增加资源管理器中的重复入口。
+      "autonomous_system", // 扫描该独立仓库的 Git 状态。
+      "firmware/stm32f407_snake", // 扫描该独立仓库的 Git 状态。
+      "simulation", // 扫描该独立仓库的 Git 状态。
+      "src/snake_monitoring", // 扫描该独立仓库的 Git 状态。
+      "src/snake_sim_bringup", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/OrbbecSDK_ROS2", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_bringup", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_control_algorithms", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_control_node", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_description", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_hardware", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_interfaces", // 扫描该独立仓库的 Git 状态。
+      "autonomous_system/src/snake_perception" // 扫描该独立仓库的 Git 状态。
+    ], // 结束独立仓库扫描列表。
     "terminal.integrated.enableMultiLinePasteWarning": "never",
     "C_Cpp.default.compilerPath": "/usr/bin/g++",
     "C_Cpp.default.cStandard": "gnu11",
@@ -59,6 +30,7 @@
     "C_Cpp.default.compileCommands": "${workspaceFolder:joho integration}/build/compile_commands.json",
     "C_Cpp.default.includePath": [
       "${workspaceFolder:joho integration}/src/**",
+      "${workspaceFolder:joho integration}/autonomous_system/src/**", // 索引迁入实机目录的头文件。
       "${workspaceFolder:joho integration}/include/**",
       "${workspaceFolder:joho integration}/install/**",
       "/opt/ros/jazzy/include",
@@ -67,6 +39,7 @@
     ],
     "C_Cpp.default.browse.path": [
       "${workspaceFolder:joho integration}/src",
+      "${workspaceFolder:joho integration}/autonomous_system/src", // 浏览唯一实机源码树。
       "${workspaceFolder:joho integration}/install",
       "/opt/ros/jazzy/include"
     ],
