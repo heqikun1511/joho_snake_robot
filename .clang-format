@@ -53,3 +53,4 @@ SpaceBeforeParens: ControlStatements
 Standard: c++17
 TabWidth: 2
 UseTab: Never
+ReflowComments: false # 保留中文注释原有换行，避免自动重排注释段落。
