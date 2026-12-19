@@ -9,7 +9,13 @@
     ],
     "git.autoRepositoryDetection": true, // 使用有效选项启用子仓库扫描。
     "git.repositoryScanMaxDepth": 3, // 覆盖 autonomous_system/src 下的第三层仓库。
-    "git.repositoryScanIgnoredFolders": ["node_modules", "build", "install", "log", ".venv"], // 跳过依赖和构建产物目录。
+    "git.repositoryScanIgnoredFolders": [
+        "node_modules",
+        "build",
+        "install",
+        "log",
+        ".venv"
+    ], // 跳过依赖和构建产物目录。
     "git.scanRepositories": [ // 单根资源管理器中仍显式识别所有独立仓库。
         "autonomous_system", // 识别实机集成仓库。
         "firmware/stm32f407_snake", // 识别单片机固件仓库。
@@ -65,5 +71,6 @@
         "**/install/**": true,
         "**/log/**": true,
         "**/.git/objects/**": true
-    }
+    },
+    "cmake.sourceDirectory": "/home/amoy/F407_active/joho_snake_robot/src/snake_sim_bringup"
 }
